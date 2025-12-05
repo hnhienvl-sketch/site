@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hà Ngọc Hiển | Nông nghiệp & Công Thương</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2D5A27;
+            --secondary-green: #4A7C4E;
+            --light-green: #8FBC8F;
+            --accent-gold: #B8860B;
+            --cream: #F5F5DC;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-hero {
+            background: linear-gradient(135deg, #1a3a1a 0%, #2D5A27 30%, #4A7C4E 70%, #6B8E23 100%);
+        }
+        
+        .gradient-section {
+            background: linear-gradient(180deg, #f0f7f0 0%, #ffffff 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(45, 90, 39, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #B8860B;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2D5A27 0%, #4A7C4E 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(45, 90, 39, 0.3);
+        }
+        
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #4A7C4E, #B8860B, #4A7C4E, transparent);
+        }
+        
+        .floating-leaf {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .publication-card {
+            border-left: 4px solid #4A7C4E;
+        }
+        
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: #B8860B;
+            border: 3px solid #2D5A27;
+        }
+        
+        .stat-number {
+            background: linear-gradient(135deg, #2D5A27, #6B8E23);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header Navigation -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#2D5A27] to-[#6B8E23] flex items-center justify-center">
+                        <i class="fas fa-seedling text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-playfair text-lg font-bold text-[#2D5A27]">Hà Ngọc Hiển</h1>
+                        <p class="text-xs text-[#4A7C4E]">Nông nghiệp & Công Thương</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-[#2D5A27] font-medium hover:text-[#4A7C4E]">Trang chủ</a>
+                    <a href="#about" class="nav-link text-[#2D5A27] font-medium hover:text-[#4A7C4E]">Giới thiệu</a>
+                    <a href="#portfolio" class="nav-link text-[#2D5A27] font-medium hover:text-[#4A7C4E]">Portfolio</a>
+                    <a href="#publications" class="nav-link text-[#2D5A27] font-medium hover:text-[#4A7C4E]">Công trình</a>
+                    <a href="#cv" class="nav-link text-[#2D5A27] font-medium hover:text-[#4A7C4E]">CV</a>
+                    <a href="#contact" class="btn-primary text-white px-6 py-2 rounded-full font-medium">Liên hệ</a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-[#2D5A27] text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <nav class="flex flex-col py-4 px-6 space-y-4">
+                <a href="#home" class="text-[#2D5A27] font-medium py-2">Trang chủ</a>
+                <a href="#about" class="text-[#2D5A27] font-medium py-2">Giới thiệu</a>
+                <a href="#portfolio" class="text-[#2D5A27] font-medium py-2">Portfolio</a>
+                <a href="#publications" class="text-[#2D5A27] font-medium py-2">Công trình</a>
+                <a href="#cv" class="text-[#2D5A27] font-medium py-2">CV</a>
+                <a href="#contact" class="btn-primary text-white px-6 py-2 rounded-full font-medium text-center">Liên hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-hero min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-10 opacity-20 floating-leaf">
+            <i class="fas fa-leaf text-8xl text-[#8FBC8F]"></i>
+        </div>
+        <div class="absolute bottom-20 left-10 opacity-20 floating-leaf" style="animation-delay: -3s;">
+            <i class="fas fa-seedling text-6xl text-[#8FBC8F]"></i>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-white order-2 md:order-1">
+                    <p class="text-[#B8860B] font-medium mb-4 tracking-wider uppercase">Chuyên gia Kinh tế Ngành</p>
+                    <h1 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Hà Ngọc Hiển
+                    </h1>
+                    <p class="text-xl md:text-2xl text-[#8FBC8F] mb-4">
+                        Chuyên viên phụ trách ngành
+                    </p>
+                    <h2 class="text-2xl md:text-3xl font-semibold text-white/90 mb-8">
+                        <span class="text-[#B8860B]">Nông nghiệp</span> & <span class="text-[#B8860B]">Công Thương</span>
+                    </h2>
+                    <p class="text-lg text-white/80 mb-8 leading-relaxed max-w-lg">
+                        Hơn <strong class="text-[#B8860B]">10 năm kinh nghiệm</strong> trong lĩnh vực quản lý, nghiên cứu và phát triển các dự án nông nghiệp, công nghiệp và thương mại. Cam kết đóng góp cho sự phát triển bền vững của kinh tế ngành.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#portfolio" class="bg-[#B8860B] hover:bg-[#DAA520] text-white px-8 py-4 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-briefcase mr-2"></i>Xem Portfolio
+                        </a>
+                        <a href="#contact" class="border-2 border-white/50 hover:border-white text-white px-8 py-4 rounded-full font-semibold transition-all hover:bg-white/10">
+                            <i class="fas fa-envelope mr-2"></i>Liên hệ ngay
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Profile Image -->
+                <div class="order-1 md:order-2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-br from-[#6B8E23] to-[#4A7C4E] p-2">
+                            <div class="w-full h-full rounded-full bg-[#2D5A27] flex items-center justify-center overflow-hidden border-4 border-[#B8860B]">
+                                <div class="text-center">
+                                    <i class="fas fa-user text-8xl text-[#8FBC8F] mb-4"></i>
+                                    <p class="text-[#8FBC8F] text-sm">Ảnh đại diện</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Decorative badge -->
+                        <div class="absolute -bottom-4 -right-4 bg-[#B8860B] text-white px-6 py-3 rounded-full shadow-lg">
+                            <span class="font-bold">10+ năm</span> kinh nghiệm
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-16 border-t border-white/20">
+                <div class="text-center">
+                    <p class="text-4xl font-bold text-[#B8860B]">10+</p>
+                    <p class="text-white/70 mt-2">Năm kinh nghiệm</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-4xl font-bold text-[#B8860B]">50+</p>
+                    <p class="text-white/70 mt-2">Dự án thực hiện</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-4xl font-bold text-[#B8860B]">2+</p>
+                    <p class="text-white/70 mt-2">Công trình công bố</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-4xl font-bold text-[#B8860B]">2</p>
+                    <p class="text-white/70 mt-2">Lĩnh vực chuyên môn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 gradient-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-[#B8860B] font-medium mb-2 tracking-wider uppercase">Về tôi</p>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-[#2D5A27] mb-4">Giới thiệu bản thân</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#2D5A27] to-[#B8860B] mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 border-l-4 border-[#4A7C4E]">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#2D5A27] to-[#6B8E23] flex items-center justify-center mr-4">
+                                <i class="fas fa-tractor text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-playfair text-xl font-bold text-[#2D5A27]">Hà Ngọc Hiển</h3>
+                                <p class="text-[#4A7C4E]">Chuyên viên Kinh tế Ngành</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Tôi là một chuyên viên với hơn <strong class="text-[#2D5A27]">10 năm kinh nghiệm</strong> làm việc trong lĩnh vực <strong class="text-[#2D5A27]">Nông nghiệp và Công Thương</strong>. Với niềm đam mê nghiên cứu khoa học và ứng dụng thực tiễn, tôi đã tham gia và phụ trách nhiều dự án quan trọng trong các lĩnh vực này.
+                        </p>
+                        
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Mục tiêu của tôi là đóng góp vào sự phát triển bền vững của ngành nông nghiệp Việt Nam thông qua việc nghiên cứu, chuyển giao công nghệ và chia sẻ kiến thức với cộng đồng học thuật. Tôi tin rằng sự kết hợp giữa khoa học và thực tiễn sẽ tạo ra những giá trị thiết thực cho xã hội.
+                        </p>
+                        
+                        <p class="text-gray-700 leading-relaxed">
+                            Với định hướng xây dựng thương hiệu cá nhân đáng tin cậy, tôi luôn nỗ lực hoàn thiện bản thân và mở rộng mạng lưới hợp tác trong lĩnh vực học thuật cũng như thực tiễn sản xuất.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Expertise Areas -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-[#2D5A27]/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-seedling text-[#2D5A27] text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-[#2D5A27] text-lg">Lĩnh vực Nông nghiệp</h3>
+                        </div>
+                        <p class="text-gray-600">Nghiên cứu giống cây trồng, chọn giống lúa, ứng dụng công nghệ sinh học trong nông nghiệp, phát triển nông thôn bền vững.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-[#B8860B]/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-industry text-[#B8860B] text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-[#2D5A27] text-lg">Lĩnh vực Công Thương</h3>
+                        </div>
+                        <p class="text-gray-600">Quản lý dự án công nghiệp, phát triển thương mại, chính sách kinh tế ngành, hỗ trợ doanh nghiệp và xúc tiến thương mại.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-[#4A7C4E]/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-flask text-[#4A7C4E] text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-[#2D5A27] text-lg">Nghiên cứu Khoa học</h3>
+                        </div>
+                        <p class="text-gray-600">Công bố các công trình nghiên cứu khoa học trên các tạp chí uy tín trong nước và quốc tế, đóng góp cho cộng đồng học thuật.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-[#B8860B] font-medium mb-2 tracking-wider uppercase">Portfolio</p>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-[#2D5A27] mb-4">Dự án Nổi bật</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#2D5A27] to-[#B8860B] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Các dự án tiêu biểu trong lĩnh vực Nông nghiệp và Công Thương mà tôi đã tham gia phụ trách</p>
+            </div>
+            
+            <!-- Project Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active bg-[#2D5A27] text-white px-6 py-2 rounded-full font-medium transition-all" data-filter="all">Tất cả</button>
+                <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-[#2D5A27] hover:text-white transition-all" data-filter="agriculture">Nông nghiệp</button>
+                <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-[#2D5A27] hover:text-white transition-all" data-filter="industry">Công Thương</button>
+            </div>
+            
+            <!-- Projects Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                <!-- Project 1 -->
+                <div class="project-card card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100" data-category="agriculture">
+                    <div class="h-48 bg-gradient-to-br from-[#2D5A27] to-[#6B8E23] flex items-center justify-center relative">
+                        <i class="fas fa-dna text-white/30 text-8xl absolute"></i>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-microscope text-4xl mb-2"></i>
+                            <p class="text-sm">Nghiên cứu Sinh học</p>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-[#B8860B] text-white text-xs px-3 py-1 rounded-full">Nông nghiệp</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">Nghiên cứu Gen Mùi thơm Lúa</h3>
+                        <p class="text-gray-600 text-sm mb-4">Ứng dụng chỉ thị phân tử trong chọn giống lúa mang gen mùi thơm, góp phần nâng cao chất lượng giống lúa Việt Nam.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[#4A7C4E] text-sm"><i class="far fa-calendar mr-1"></i>2020</span>
+                            <a href="#" class="text-[#B8860B] font-medium hover:underline">Xem chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100" data-category="agriculture">
+                    <div class="h-48 bg-gradient-to-br from-[#4A7C4E] to-[#8FBC8F] flex items-center justify-center relative">
+                        <i class="fas fa-fish text-white/30 text-8xl absolute"></i>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-bacteria text-4xl mb-2"></i>
+                            <p class="text-sm">Thủy sản</p>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-[#B8860B] text-white text-xs px-3 py-1 rounded-full">Nông nghiệp</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">Hoạt tính kháng khuẩn Streptomyces</h3>
+                        <p class="text-gray-600 text-sm mb-4">Nghiên cứu hoạt tính kháng khuẩn của Streptomyces spp. chống lại Aeromonas hydrophila gây bệnh xuất huyết ở cá tra.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[#4A7C4E] text-sm"><i class="far fa-calendar mr-1"></i>2024</span>
+                            <a href="#" class="text-[#B8860B] font-medium hover:underline">Xem chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100" data-category="industry">
+                    <div class="h-48 bg-gradient-to-br from-[#B8860B] to-[#DAA520] flex items-center justify-center relative">
+                        <i class="fas fa-chart-line text-white/30 text-8xl absolute"></i>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-store text-4xl mb-2"></i>
+                            <p class="text-sm">Xúc tiến Thương mại</p>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-[#2D5A27] text-white text-xs px-3 py-1 rounded-full">Công Thương</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">Phát triển Thương mại Địa phương</h3>
+                        <p class="text-gray-600 text-sm mb-4">Hỗ trợ doanh nghiệp địa phương kết nối thị trường, xúc tiến thương mại và phát triển kênh phân phối sản phẩm.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[#4A7C4E] text-sm"><i class="far fa-calendar mr-1"></i>2019-2024</span>
+                            <a href="#" class="text-[#B8860B] font-medium hover:underline">Xem chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100" data-category="industry">
+                    <div class="h-48 bg-gradient-to-br from-[#6B8E23] to-[#9ACD32] flex items-center justify-center relative">
+                        <i class="fas fa-cogs text-white/30 text-8xl absolute"></i>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-industry text-4xl mb-2"></i>
+                            <p class="text-sm">Công nghiệp</p>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-[#2D5A27] text-white text-xs px-3 py-1 rounded-full">Công Thương</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">Quản lý Dự án Công nghiệp</h3>
+                        <p class="text-gray-600 text-sm mb-4">Phụ trách và quản lý các dự án phát triển công nghiệp tại địa phương, hỗ trợ chính sách và thủ tục hành chính.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[#4A7C4E] text-sm"><i class="far fa-calendar mr-1"></i>2015-2024</span>
+                            <a href="#" class="text-[#B8860B] font-medium hover:underline">Xem chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100" data-category="agriculture">
+                    <div class="h-48 bg-gradient-to-br from-[#228B22] to-[#32CD32] flex items-center justify-center relative">
+                        <i class="fas fa-leaf text-white/30 text-8xl absolute"></i>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-tractor text-4xl mb-2"></i>
+                            <p class="text-sm">Phát triển Nông thôn</p>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-[#B8860B] text-white text-xs px-3 py-1 rounded-full">Nông nghiệp</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">Chương trình Nông thôn Mới</h3>
+                        <p class="text-gray-600 text-sm mb-4">Hỗ trợ triển khai các tiêu chí xây dựng nông thôn mới, phát triển kinh tế nông nghiệp bền vững.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[#4A7C4E] text-sm"><i class="far fa-calendar mr-1"></i>2018-2024</span>
+                            <a href="#" class="text-[#B8860B] font-medium hover:underline">Xem chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100" data-category="agriculture">
+                    <div class="h-48 bg-gradient-to-br from-[#556B2F] to-[#6B8E23] flex items-center justify-center relative">
+                        <i class="fas fa-spa text-white/30 text-8xl absolute"></i>
+                        <div class="relative z-10 text-center text-white">
+                            <i class="fas fa-apple-alt text-4xl mb-2"></i>
+                            <p class="text-sm">Vườn cây ăn trái</p>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-[#B8860B] text-white text-xs px-3 py-1 rounded-full">Nông nghiệp</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">Phát triển Cây Ăn Trái</h3>
+                        <p class="text-gray-600 text-sm mb-4">Hỗ trợ nông dân phát triển các vùng chuyên canh cây ăn trái theo hướng VietGAP và hữu cơ.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[#4A7C4E] text-sm"><i class="far fa-calendar mr-1"></i>2017-2024</span>
+                            <a href="#" class="text-[#B8860B] font-medium hover:underline">Xem chi tiết →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="py-20 bg-gradient-to-b from-[#f0f7f0] to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-[#B8860B] font-medium mb-2 tracking-wider uppercase">Công trình khoa học</p>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-[#2D5A27] mb-4">Danh mục Công trình Đã Công bố</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#2D5A27] to-[#B8860B] mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Các công trình nghiên cứu khoa học đã được công bố trên các tạp chí uy tín</p>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Publication 1 -->
+                <div class="publication-card bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="flex flex-wrap items-start gap-6">
+                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-[#2D5A27] to-[#4A7C4E] flex items-center justify-center flex-shrink-0">
+                            <span class="text-white text-2xl font-bold">1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-[#2D5A27] text-white text-xs px-3 py-1 rounded-full">Quốc tế</span>
+                                <span class="bg-[#B8860B] text-white text-xs px-3 py-1 rounded-full">2024</span>
+                                <span class="bg-gray-200 text-gray-700 text-xs px-3 py-1 rounded-full">Thủy sản</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">
+                                Antibacterial activity of Streptomyces spp. against Aeromonas hydrophila causing hemorrhagic disease in intensively cultured pangasius catfish
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                <strong>Tác giả:</strong> Quach Văn Cao Thi, Tran Quoc Dung, <span class="text-[#B8860B] font-semibold">Ha Ngoc Hien</span>, Nguyen Bao Trung, Tu Thanh Dung and Nguyen Phuong Thuy
+                            </p>
+                            <p class="text-gray-500 text-sm italic mb-4">
+                                <i class="fas fa-book-open mr-2 text-[#4A7C4E]"></i>
+                                <strong>Veterinary Integrative Sciences</strong>. 2024; 22(1):73 – 91.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#" class="inline-flex items-center text-[#2D5A27] hover:text-[#B8860B] font-medium transition-colors">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Xem bài báo
+                                </a>
+                                <a href="#" class="inline-flex items-center text-[#4A7C4E] hover:text-[#B8860B] font-medium transition-colors">
+                                    <i class="fas fa-download mr-2"></i>Tải PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publication 2 -->
+                <div class="publication-card bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="flex flex-wrap items-start gap-6">
+                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-[#4A7C4E] to-[#6B8E23] flex items-center justify-center flex-shrink-0">
+                            <span class="text-white text-2xl font-bold">2</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-[#4A7C4E] text-white text-xs px-3 py-1 rounded-full">Trong nước</span>
+                                <span class="bg-[#B8860B] text-white text-xs px-3 py-1 rounded-full">2020</span>
+                                <span class="bg-gray-200 text-gray-700 text-xs px-3 py-1 rounded-full">Trồng trọt</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-[#2D5A27] mb-3">
+                                Ứng dụng chỉ thị phân tử trong chọn giống lúa mang gen mùi thơm (Oryza sativa. L)
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                <strong>Tác giả:</strong> <span class="text-[#B8860B] font-semibold">Hà Ngọc Hiển</span>, Nguyễn Thị Khánh Trân, Nguyễn Thị Lang, Bùi Chí Bửu
+                            </p>
+                            <p class="text-gray-500 text-sm italic mb-4">
+                                <i class="fas fa-book-open mr-2 text-[#4A7C4E]"></i>
+                                <strong>Tạp chí Nông nghiệp và Phát triển nông thôn</strong> - Kỳ 1 - tháng 5/2020
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#" class="inline-flex items-center text-[#2D5A27] hover:text-[#B8860B] font-medium transition-colors">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Xem bài báo
+                                </a>
+                                <a href="#" class="inline-flex items-center text-[#4A7C4E] hover:text-[#B8860B] font-medium transition-colors">
+                                    <i class="fas fa-download mr-2"></i>Tải PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV Section -->
+    <section id="cv" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-[#B8860B] font-medium mb-2 tracking-wider uppercase">Curriculum Vitae</p>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-[#2D5A27] mb-4">CV Trực tuyến</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#2D5A27] to-[#B8860B] mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Left Column - Info -->
+                <div class="lg:col-span-1">
+                    <div class="bg-gradient-to-br from-[#2D5A27] to-[#4A7C4E] rounded-2xl p-8 text-white sticky top-24">
+                        <div class="text-center mb-8">
+                            <div class="w-32 h-32 rounded-full bg-white/20 mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user text-5xl text-white/80"></i>
+                            </div>
+                            <h3 class="font-playfair text-2xl font-bold">Hà Ngọc Hiển</h3>
+                            <p class="text-[#8FBC8F]">Chuyên viên Kinh tế Ngành</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope w-8 text-[#B8860B]"></i>
+                                <span class="text-sm">hnhienvl@gmail.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone w-8 text-[#B8860B]"></i>
+                                <span class="text-sm">0919 872 079</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt w-8 text-[#B8860B]"></i>
+                                <span class="text-sm">Vĩnh Long, Việt Nam</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-8 border-t border-white/20">
+                            <h4 class="font-semibold mb-4">Kỹ năng chuyên môn</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Quản lý Dự án</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="h-2 bg-white/20 rounded-full">
+                                        <div class="h-full bg-[#B8860B] rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Nghiên cứu Khoa học</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="h-2 bg-white/20 rounded-full">
+                                        <div class="h-full bg-[#B8860B] rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Phân tích Chính sách</span>
+                                        <span>88%</span>
+                                    </div>
+                                    <div class="h-2 bg-white/20 rounded-full">
+                                        <div class="h-full bg-[#B8860B] rounded-full" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#contact" class="block mt-8 bg-[#B8860B] hover:bg-[#DAA520] text-white text-center py-3 rounded-full font-semibold transition-all">
+                            <i class="fas fa-download mr-2"></i>Tải CV PDF
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Timeline -->
+                <div class="lg:col-span-2 space-y-12">
+                    <!-- Experience -->
+                    <div>
+                        <h3 class="font-playfair text-2xl font-bold text-[#2D5A27] mb-8 flex items-center">
+                            <i class="fas fa-briefcase text-[#B8860B] mr-3"></i>Kinh nghiệm Làm việc
+                        </h3>
+                        <div class="space-y-6 relative before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#4A7C4E]/30">
+                            <div class="relative pl-10">
+                                <div class="timeline-dot absolute left-0 top-1 rounded-full"></div>
+                                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#2D5A27]">
+                                    <span class="text-[#B8860B] font-medium text-sm">2014 - Hiện tại</span>
+                                    <h4 class="font-semibold text-[#2D5A27] text-lg mt-1">Chuyên viên phụ trách ngành Nông nghiệp & Công Thương</h4>
+                                    <p class="text-gray-500 text-sm mb-2">Cơ quan Nhà nước</p>
+                                    <p class="text-gray-600">Phụ trách quản lý, theo dõi và tham mưu các chính sách trong lĩnh vực nông nghiệp và công thương tại địa phương.</p>
+                                </div>
+                            </div>
+                            <div class="relative pl-10">
+                                <div class="timeline-dot absolute left-0 top-1 rounded-full"></div>
+                                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#4A7C4E]">
+                                    <span class="text-[#B8860B] font-medium text-sm">2010 - 2014</span>
+                                    <h4 class="font-semibold text-[#2D5A27] text-lg mt-1">Nghiên cứu viên</h4>
+                                    <p class="text-gray-500 text-sm mb-2">Viện/Trung tâm Nghiên cứu</p>
+                                    <p class="text-gray-600">Tham gia các đề tài nghiên cứu khoa học về giống cây trồng, ứng dụng công nghệ sinh học trong nông nghiệp.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Education -->
+                    <div>
+                        <h3 class="font-playfair text-2xl font-bold text-[#2D5A27] mb-8 flex items-center">
+                            <i class="fas fa-graduation-cap text-[#B8860B] mr-3"></i>Học vấn
+                        </h3>
+                        <div class="space-y-6 relative before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#4A7C4E]/30">
+                            <div class="relative pl-10">
+                                <div class="timeline-dot absolute left-0 top-1 rounded-full"></div>
+                                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#6B8E23]">
+                                    <span class="text-[#B8860B] font-medium text-sm">Đại học</span>
+                                    <h4 class="font-semibold text-[#2D5A27] text-lg mt-1">Cử nhân Nông nghiệp / Kinh tế</h4>
+                                    <p class="text-gray-500 text-sm mb-2">Trường Đại học</p>
+                                    <p class="text-gray-600">Chuyên ngành liên quan đến nông nghiệp, sinh học hoặc kinh tế ngành.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certifications -->
+                    <div>
+                        <h3 class="font-playfair text-2xl font-bold text-[#2D5A27] mb-8 flex items-center">
+                            <i class="fas fa-certificate text-[#B8860B] mr-3"></i>Chứng chỉ & Thành tựu
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-gradient-to-br from-[#f0f7f0] to-white rounded-xl p-5 border border-[#4A7C4E]/20">
+                                <i class="fas fa-award text-[#B8860B] text-2xl mb-3"></i>
+                                <h4 class="font-semibold text-[#2D5A27]">Công bố Quốc tế</h4>
+                                <p class="text-gray-600 text-sm">Veterinary Integrative Sciences 2024</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-[#f0f7f0] to-white rounded-xl p-5 border border-[#4A7C4E]/20">
+                                <i class="fas fa-medal text-[#B8860B] text-2xl mb-3"></i>
+                                <h4 class="font-semibold text-[#2D5A27]">Công bố Trong nước</h4>
+                                <p class="text-gray-600 text-sm">Tạp chí NN & PTNT 2020</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-[#f0f7f0] to-white rounded-xl p-5 border border-[#4A7C4E]/20">
+                                <i class="fas fa-trophy text-[#B8860B] text-2xl mb-3"></i>
+                                <h4 class="font-semibold text-[#2D5A27]">10+ Năm Kinh nghiệm</h4>
+                                <p class="text-gray-600 text-sm">Lĩnh vực Nông nghiệp & Công Thương</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-[#f0f7f0] to-white rounded-xl p-5 border border-[#4A7C4E]/20">
+                                <i class="fas fa-users text-[#B8860B] text-2xl mb-3"></i>
+                                <h4 class="font-semibold text-[#2D5A27]">Quản lý Dự án</h4>
+                                <p class="text-gray-600 text-sm">50+ Dự án thực hiện</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-hero">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-[#B8860B] font-medium mb-2 tracking-wider uppercase">Liên hệ</p>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-white mb-4">Kết nối với tôi</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-[#B8860B] to-[#DAA520] mx-auto mb-6"></div>
+                <p class="text-white/80 max-w-2xl mx-auto">Sẵn sàng hợp tác và chia sẻ kiến thức. Hãy liên hệ với tôi!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone text-[#B8860B] text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold text-lg mb-1">Điện thoại / Zalo</h3>
+                            <a href="tel:0919872079" class="text-[#8FBC8F] hover:text-[#B8860B] text-xl transition-colors">0919 872 079</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-envelope text-[#B8860B] text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold text-lg mb-1">Email</h3>
+                            <a href="mailto:hnhienvl@gmail.com" class="text-[#8FBC8F] hover:text-[#B8860B] text-xl transition-colors">hnhienvl@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-[#B8860B] text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold text-lg mb-1">Địa chỉ</h3>
+                            <p class="text-[#8FBC8F]">Vĩnh Long, Việt Nam</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="pt-8">
+                        <h3 class="text-white font-semibold text-lg mb-4">Kết nối Mạng xã hội</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all transform hover:scale-110">
+                                <i class="fab fa-facebook-f text-white text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all transform hover:scale-110">
+                                <i class="fab fa-linkedin-in text-white text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all transform hover:scale-110">
+                                <i class="fab fa-google-scholar text-white text-lg"></i>
+                            </a>
+                            <a href="https://zalo.me/0919872079" target="_blank" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all transform hover:scale-110">
+                                <span class="text-white font-bold text-sm">Zalo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                    <h3 class="font-playfair text-2xl font-bold text-[#2D5A27] mb-6">Gửi tin nhắn</h3>
+                    <form id="contactForm" class="space-y-5">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Họ và tên</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4A7C4E] focus:border-transparent outline-none transition-all" placeholder="Nhập họ và tên của bạn" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4A7C4E] focus:border-transparent outline-none transition-all" placeholder="example@email.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Chủ đề</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4A7C4E] focus:border-transparent outline-none transition-all">
+                                <option>Hợp tác Nghiên cứu</option>
+                                <option>Tư vấn Dự án</option>
+                                <option>Chia sẻ Kiến thức</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Nội dung tin nhắn</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#4A7C4E] focus:border-transparent outline-none transition-all resize-none" placeholder="Nhập nội dung tin nhắn..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-semibold text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Gửi tin nhắn
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a2e1a] text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#4A7C4E] to-[#6B8E23] flex items-center justify-center">
+                            <i class="fas fa-seedling text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold">Hà Ngọc Hiển</h3>
+                            <p class="text-[#8FBC8F] text-sm">Nông nghiệp & Công Thương</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-md">
+                        Chuyên viên phụ trách ngành Nông nghiệp và Công Thương với hơn 10 năm kinh nghiệm. Cam kết đóng góp cho sự phát triển bền vững của kinh tế ngành.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-[#B8860B] transition-colors">Trang chủ</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-[#B8860B] transition-colors">Giới thiệu</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-[#B8860B] transition-colors">Portfolio</a></li>
+                        <li><a href="#publications" class="text-gray-400 hover:text-[#B8860B] transition-colors">Công trình</a></li>
+                        <li><a href="#cv" class="text-gray-400 hover:text-[#B8860B] transition-colors">CV</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Liên hệ</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone w-6 text-[#B8860B]"></i>
+                            0919 872 079
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope w-6 text-[#B8860B]"></i>
+                            hnhienvl@gmail.com
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt w-6 text-[#B8860B]"></i>
+                            Vĩnh Long, Việt Nam
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2024 Hà Ngọc Hiển. Bản quyền thuộc về tác giả.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all">
+                        <i class="fab fa-facebook-f text-white"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all">
+                        <i class="fab fa-linkedin-in text-white"></i>
+                    </a>
+                    <a href="https://zalo.me/0919872079" target="_blank" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all">
+                        <span class="text-white font-bold text-xs">Zalo</span>
+                    </a>
+                    <a href="mailto:hnhienvl@gmail.com" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#B8860B] flex items-center justify-center transition-all">
+                        <i class="fas fa-envelope text-white"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-[#2D5A27] hover:bg-[#B8860B] text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 z-50">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Project Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-[#2D5A27]', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                btn.classList.add('bg-[#2D5A27]', 'text-white');
+                
+                // Filter projects
+                const filter = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Contact Form Submit
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn đã gửi tin nhắn! Tôi sẽ phản hồi sớm nhất có thể.');
+            this.reset();
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card-hover, .publication-card').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
